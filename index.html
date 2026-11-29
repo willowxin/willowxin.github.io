@@ -311,7 +311,10 @@ input,textarea,[contenteditable]{cursor:text}
   #menubar .mi{display:flex;height:36px;padding:0 8px}
   body.m-full #menubar,body.m-full #appmenu{display:none}
   #desk>.win:not(#w-welcome){left:6px!important;top:calc(6px + env(safe-area-inset-top,0px))!important;width:calc(100% - 12px)!important;height:calc(100% - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;max-height:none!important;min-width:0}
-  #w-welcome{left:6px!important;width:calc(100% - 12px)!important}
+  #w-welcome{left:50%!important;width:auto!important;min-width:0;transform:translateX(-50%)}
+  #w-welcome>.body{display:none}
+  #w-welcome>.tb{background:none!important;border:0!important}
+  #w-welcome>.tb .t{padding:0 18px 0 8px}
   .win>.body:has(>.ql){display:flex;flex-direction:column}
   .win>.body:has(>.ql) .ql{display:contents}
   .win>.body:has(>.series) .ql>img{display:none}
