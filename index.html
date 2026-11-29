@@ -319,6 +319,8 @@ input,textarea,[contenteditable]{cursor:text}
   .win>.body .series figure:first-child{margin-top:0}
   .win>.body .pinfo{order:2;margin-top:24px}
   .dtools{flex-wrap:wrap}
+  body.m-full #desk>.win:not(.active){visibility:hidden}
+  .finder{grid-template-rows:auto minmax(0,1fr)}
   .win.float,.win.float.active{background:rgba(247,247,245,.97)!important}
 }
 </style>
@@ -541,7 +543,7 @@ function fit(w){if(w.hidden||w.classList.contains('max'))return;const mb=dockLin
 addEventListener('resize',()=>document.querySelectorAll('#desk > .win').forEach(w=>{if(w._book&&!w.hidden&&!w.classList.contains('max')){centerWin(w);return}fit(w);if(w._bkfit)w._bkfit()}));
 function focus(w){Object.values(wins).forEach(o=>o.el.classList.remove('active'));w.style.zIndex=++z;w.classList.add('active');sync();}
 function show(w){const was=w.hidden;w.hidden=false;if(was){w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop');}fit(w);focus(w);}
-function hide(w){w.hidden=true;w.classList.remove('active');sync();}
+function hide(w){w.hidden=true;w.classList.remove('active');sync();if(desk.clientWidth<=720){const t=[...desk.querySelectorAll(':scope>.win:not([hidden])')].sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0];if(t)focus(t)}}
 function sync(){document.body.classList.toggle('m-full',desk.clientWidth<=720&&Object.values(wins).some(o=>!o.el.hidden&&o.el.id!=='w-welcome'));document.querySelectorAll('#dock .app').forEach(a=>{const w=document.getElementById(a.dataset.w);a.classList.toggle('on',!!w&&wins[w.id]&&!wins[w.id].closed)});}
 function setup(w){wins[w.id]={el:w,closed:w.hidden};
   w.addEventListener('pointerdown',()=>focus(w));
