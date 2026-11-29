@@ -313,15 +313,17 @@ input,textarea,[contenteditable]{cursor:text}
   #menubar .mi{display:flex;height:36px;padding:0 8px}
   body.m-full #menubar,body.m-full #appmenu{display:none}
   #desk>.win:not(#w-welcome){left:6px!important;top:calc(6px + env(safe-area-inset-top,0px))!important;width:calc(100% - 12px)!important;height:calc(100% - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;max-height:none!important;min-width:0}
-  #w-welcome{left:50%!important;width:auto!important;min-width:0;transform:translateX(-50%)}
-  #w-welcome>.body{display:none}
   .bk-stage{display:none!important}
   .win.float .bkhost{height:auto}
   .win.float>.body{padding:2px 4px 14px}
   .bk-pages{display:flex;flex-direction:column;gap:8px}
   .bk-pages img{width:100%;display:block;background:#fff;box-shadow:0 0 0 .5px var(--line-strong),0 4px 12px rgba(0,0,0,.08);cursor:var(--cur-zin)}
-  #w-welcome>.tb{background:none!important;border:0!important}
-  #w-welcome>.tb .t{padding:0 18px 0 8px}
+  #w-welcome,#w-welcome.active{left:0!important;width:100%!important;min-width:0;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none}
+  #w-welcome>.tb,#w-welcome .av,#w-welcome .row,#w-welcome h2{display:none!important}
+  #w-welcome>.body{padding:0 22px 6px;background:none}
+  #w-welcome .hello{display:block}
+  #w-welcome .hello>div::before{content:"Welcome";display:block;font:400 36px/1.1 var(--f-d);color:var(--ink);margin-bottom:8px}
+  #w-welcome .hello p{margin:0;color:var(--ink);font-size:19px;line-height:1.6}
   .win>.body:has(>.ql){display:flex;flex-direction:column}
   .win>.body:has(>.ql) .ql{display:contents}
   .win>.body:has(>.series) .ql>img{display:none}
